@@ -4,7 +4,7 @@ Flask-Migrate==4.1.0
 Flask-Cors==6.0.5
 python-dotenv==1.2.4
 Pillow==13.0.0
-pillow-heif==1.8.1
+pillow-heif==1.9.0
 python-dateutil==4.0.0
 pywebpush==2.5.0
 pyotp==2.12.1
