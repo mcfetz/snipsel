@@ -1,10 +1,9 @@
 name: Lint
 
+# Nur PR-Pruefung: Der Bau und das Deployment laufen auf Gitea
+# (.gitea/workflows/ci.yml + docker.yml). Ein Push-Trigger hier wuerde bei jedem
+# Push auf GitHub einen zweiten Lint-Lauf starten, ohne etwas zu bewirken.
 on:
-  push:
-    branches:
-      - main
-      - master
   pull_request:
   workflow_dispatch:
 
