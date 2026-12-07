@@ -10,7 +10,7 @@ pywebpush==2.5.0
 pyotp==2.12.2
 qrcode==8.2
 webauthn==3.0.1
-Authlib==1.9.10
+Authlib==1.9.11
 requests==2.34.2
 Flask-Caching==2.5.1
 joserfc>=1.8.0
