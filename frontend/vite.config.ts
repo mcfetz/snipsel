@@ -43,7 +43,8 @@ export default defineConfig({
         type: 'module',
       },
       injectManifest: {
-        maximumFileSizeToCacheInBytes: 5000000,
+        // mermaid-Chunk waechst mit den Upstream-Versionen; 5.11 MB mit mermaid 12.4.1
+        maximumFileSizeToCacheInBytes: 6000000,
       },
     }),
   ],
