@@ -43,3 +43,29 @@ jobs:
 
       - name: Run ty
         run: uvx --from ty==0.0.84 ty check .
+
+  # Der Frontend-Build lief bisher nur in der Gitea-CI (push auf main) bzw. im
+  # Dockerfile — ein gruener PR (ruff/ty) bewies ihn nie (snipsel #117: mermaid
+  # 12.4.1 sprengte das PWA-Precache-Limit erst nach dem Merge). Node 20 wie im
+  # Dockerfile, damit der Check denselben Build faehrt.
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
